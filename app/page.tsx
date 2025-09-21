@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useMiniKit } from '@coinbase/minikit';
 import { WalletConnectButton } from '../components/WalletConnectButton';
 import { PortfolioCard } from '../components/PortfolioCard';
 import { MarketCard } from '../components/MarketCard';
@@ -28,7 +27,6 @@ interface Market {
 }
 
 export default function HomePage() {
-  const { user, client } = useMiniKit();
   const [isConnected, setIsConnected] = useState(false);
   const [portfolio, setPortfolio] = useState<Portfolio | null>(null);
   const [markets, setMarkets] = useState<Market[]>([]);
@@ -80,10 +78,9 @@ export default function HomePage() {
 
   useEffect(() => {
     // Simulate wallet connection and data loading
-    if (user) {
-      setIsConnected(true);
+    if (isConnected) {
       setLoading(true);
-      
+
       setTimeout(() => {
         setPortfolio(mockPortfolio);
         setMarkets(mockMarkets);
@@ -91,7 +88,7 @@ export default function HomePage() {
         setLoading(false);
       }, 1500);
     }
-  }, [user]);
+  }, [isConnected]);
 
   const handleConnectWallet = () => {
     setIsConnected(true);
